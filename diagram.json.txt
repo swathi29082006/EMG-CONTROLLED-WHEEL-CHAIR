@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "author": "Anonymous maker",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 183, "left": -39, "attrs": {} },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot1",
+      "top": 421.1,
+      "left": -182.6,
+      "attrs": { "label": "EMG Sensor" }
+    },
+    { "type": "wokwi-hc-sr04", "id": "sonar", "top": -8.1, "left": -4.1, "attrs": {} },
+    {
+      "type": "wokwi-led",
+      "id": "ledLeft",
+      "top": 150,
+      "left": 180,
+      "attrs": { "color": "green", "label": "Left Motor" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledRight",
+      "top": 220,
+      "left": 180,
+      "attrs": { "color": "green", "label": "Right Motor" }
+    }
+  ],
+  "connections": [
+    [ "uno:GND.1", "pot1:GND", "black", [ "v0" ] ],
+    [ "uno:5V", "pot1:VCC", "red", [ "v0" ] ],
+    [ "uno:A0", "pot1:SIG", "blue", [ "v0" ] ],
+    [ "uno:5V", "sonar:VCC", "red", [ "v0" ] ],
+    [ "uno:GND.2", "sonar:GND", "black", [ "v0" ] ],
+    [ "uno:9", "sonar:TRIG", "purple", [ "v0" ] ],
+    [ "uno:10", "sonar:ECHO", "orange", [ "v0" ] ],
+    [ "uno:3", "ledLeft:A", "green", [ "v0" ] ],
+    [ "uno:GND.3", "ledLeft:C", "black", [ "v0" ] ],
+    [ "uno:5", "ledRight:A", "green", [ "v0" ] ],
+    [ "uno:GND.3", "ledRight:C", "black", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
